@@ -1,28 +1,13 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 import { BadgeCheck, Languages, Timer, type LucideIcon } from "lucide-react";
 
 import { FadeIn } from "@/components/FadeIn";
+import { PageMeta } from "@/components/PageMeta";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { useAuthUser } from "@/hooks/useAuthUser";
 
 const DESCRIPTION = "Upload your video, get a clean transcript in three minutes.";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Video Speed Reader — 上傳影片，三分鐘內拿到逐字稿" },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Video Speed Reader" },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
 
 interface Feature {
   icon: LucideIcon;
@@ -52,11 +37,16 @@ const FEATURES: Feature[] = [
   },
 ];
 
-function Index() {
+export default function Index() {
   const user = useAuthUser();
 
   return (
     <div className="flex min-h-screen flex-col">
+      <PageMeta
+        title="Video Speed Reader — 上傳影片，三分鐘內拿到逐字稿"
+        description={DESCRIPTION}
+        social={{ title: "Video Speed Reader", description: DESCRIPTION }}
+      />
       <header className="sticky top-0 z-10 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 sm:px-6">
           <Logo />
@@ -68,7 +58,10 @@ function Index() {
 
       <main className="flex-1">
         <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0 bg-gradient-hero" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-hero"
+            aria-hidden="true"
+          />
           <div className="relative mx-auto max-w-4xl animate-fade-up px-4 py-24 text-center sm:px-6 sm:py-36">
             <p className="mx-auto inline-flex rounded-full border border-border bg-card px-3 py-1 text-xs font-medium tracking-wide text-primary-glow">
               For creators, educators and engineers
@@ -92,7 +85,10 @@ function Index() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 sm:pb-32" aria-labelledby="features">
+        <section
+          className="mx-auto max-w-6xl px-4 pb-24 sm:px-6 sm:pb-32"
+          aria-labelledby="features"
+        >
           <FadeIn>
             <h2 id="features" className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
               Features / 功能特色
@@ -107,7 +103,9 @@ function Index() {
                   </span>
                   <h3 className="mt-5 text-xl font-semibold">{feature.title}</h3>
                   <p className="mt-1 text-sm font-medium text-primary-glow">{feature.subtitle}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{feature.body}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                    {feature.body}
+                  </p>
                 </article>
               </FadeIn>
             ))}

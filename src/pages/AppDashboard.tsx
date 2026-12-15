@@ -1,23 +1,14 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "react-router";
 
 import { Logo } from "@/components/Logo";
+import { PageMeta } from "@/components/PageMeta";
+import { useAuthContext } from "@/components/RequireAuth";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/_authenticated/app")({
-  head: () => ({
-    meta: [
-      { title: "Dashboard — Video Speed Reader" },
-      { name: "description", content: "Your Video Speed Reader dashboard." },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
-  component: AppShell,
-});
-
-function AppShell() {
-  const { user } = Route.useRouteContext();
+export default function AppDashboard() {
+  const { user } = useAuthContext();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
@@ -25,11 +16,16 @@ function AppShell() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    await navigate({ to: "/auth", replace: true });
+    await navigate("/auth", { replace: true });
   }
 
   return (
     <div className="flex min-h-screen flex-col">
+      <PageMeta
+        title="Dashboard — Video Speed Reader"
+        description="Your Video Speed Reader dashboard."
+        noindex
+      />
       <header className="border-b border-border">
         <div className="mx-auto grid h-16 max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 sm:px-6">
           <Logo />

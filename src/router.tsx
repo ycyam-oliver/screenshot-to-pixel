@@ -1,18 +1,31 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
-import { routeTree } from "./routeTree.gen";
+import { Navigate, createBrowserRouter, type RouteObject } from "react-router";
 
-export const getRouter = () => {
-  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
-  const queryClient = new QueryClient();
+import { NotFound, RootErrorBoundary, RootLayout } from "@/components/RootLayout";
+import { RequireAuth } from "@/components/RequireAuth";
+import AppDashboard from "@/pages/AppDashboard";
+import Index from "@/pages/Index";
+import SignIn from "@/pages/SignIn";
+import SignUp from "@/pages/SignUp";
 
-  const router = createRouter({
-    routeTree,
-    context: { queryClient },
-    scrollRestoration: true,
-    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
-    defaultPreloadStaleTime: 0,
-  });
+export const routes: RouteObject[] = [
+  {
+    path: "/",
+    element: <RootLayout />,
+    errorElement: <RootErrorBoundary />,
+    children: [
+      { index: true, element: <Index /> },
+      { path: "auth", element: <SignIn /> },
+      { path: "signup", element: <SignUp /> },
+      // Friendly aliases for the sign-in and sign-up pages.
+      { path: "sign-in", element: <Navigate to="/auth" replace /> },
+      { path: "sign-up", element: <Navigate to="/signup" replace /> },
+      {
+        element: <RequireAuth />,
+        children: [{ path: "app", element: <AppDashboard /> }],
+      },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+];
 
-  return router;
-};
+export const router = createBrowserRouter(routes);

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, Navigate, useNavigate } from "@tanstack/react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
@@ -54,7 +54,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           return;
         }
       }
-      await navigate({ to: "/app" });
+      await navigate("/app");
     } finally {
       setSubmitting(false);
     }
