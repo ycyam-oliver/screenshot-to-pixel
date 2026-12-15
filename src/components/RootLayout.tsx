@@ -2,7 +2,6 @@ import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/reac
 import { useEffect } from "react";
 import { Link, Outlet, useRouteError } from "react-router";
 
-import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { AUTH_USER_KEY } from "@/hooks/useAuthUser";
 
@@ -36,7 +35,6 @@ export function RootErrorBoundary() {
   const error = useRouteError();
   useEffect(() => {
     console.error(error);
-    reportLovableError(error, { boundary: "router_root_error_boundary" });
   }, [error]);
 
   return (
